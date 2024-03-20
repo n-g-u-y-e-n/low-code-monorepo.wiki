@@ -3,10 +3,10 @@
 - Core engine: SHAR
 - Communication & durable execution: NATS
 
-
-## API Spec
-
 ### Launch workflow
+
+#### API Spec
+
 | Mode 	| Endpoint                              	|
 |:----:	|---------------------------------------	|
 |  Dev 	| POST http://localhost:80/workflow/workflow 	|
