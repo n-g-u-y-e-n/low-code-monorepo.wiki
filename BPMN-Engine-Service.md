@@ -31,6 +31,7 @@
 
 
 ### Workflow Tracking
+
 #### Technical Approach
 - Current approach is traditional polling with normal XHR requests, since execution status is only requested as user navigate to Status view.
 - Sample response:
@@ -67,3 +68,9 @@
   ]
 }
 ```
+#### API Spec
+
+| Mode 	| Endpoint                              	        |
+|:----:	|---------------------------------------	        |
+|  Dev 	| POST http://localhost:80/workflow/:id/logs 	        |
+| Prod 	| POST https://workflow.yalc.live/workflow/:id/logs  	|
