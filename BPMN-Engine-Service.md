@@ -74,3 +74,27 @@
 |:----:	|---------------------------------------	        |
 |  Dev 	| POST http://localhost:80/workflow/:id/logs 	        |
 | Prod 	| POST https://workflow.yalc.live/workflow/:id/logs  	|
+
+### User Task
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as Front-end
+    participant B as Back-end
+
+    U ->> F: Create form w/ UI Builder
+    U ->> F: Link UI w/ BPMN User Task
+    U ->> F: Request execution of Workflow
+    Note over F: Gather payload for request to engine
+    F ->> B: POST /workflow
+    Note over B: When State Machine is at User Task, <br> waits for further request from Front-end
+    F ->> B: GET /workflow/:id/logs
+    B -->> F: Workflow progress
+    Note over F: Update Workflow State
+    F -->> U: Prompt user for interaction
+    U ->> F: User interact with UI Component <br> linked w/ User Task
+    F ->> B: POST /workflow/:taskId/complete
+    Note over B: Complete the User Task and continue
+
+```
