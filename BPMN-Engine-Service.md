@@ -72,8 +72,8 @@
 
 | Mode 	| Endpoint                              	        |
 |:----:	|---------------------------------------	        |
-|  Dev 	| POST http://localhost:80/workflow/:id/logs 	        |
-| Prod 	| POST https://workflow.yalc.live/workflow/:id/logs  	|
+|  Dev 	| GET http://localhost:80/workflow/:id/logs 	        |
+| Prod 	| GET https://workflow.yalc.live/workflow/:id/logs  	|
 
 ### User Task
 
