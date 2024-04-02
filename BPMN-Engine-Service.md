@@ -33,11 +33,15 @@
 ### Workflow Tracking
 
 #### Technical Approach
-- Current approach is traditional polling with normal XHR requests, since execution status is only requested as user navigate to Status view.
-- Sample response:
+- Current communication approach is SSE.
+- Event format:
+```
+event: <trackingId>-status
+data: <>
+```
+- Sample data:
 ```json
 {
-  "workflow_id": "2eD2m4u8rAhJMAY1zMmYKAwn1ot",
   "current_node": "Activity_10efrd7",
   "health": "healthy",
   "logs": [
@@ -45,26 +49,8 @@
       "id": "Activity_0klp94o",
       "subject": "WORKFLOW.default.State.Job.Execute.ServiceTask.3QQ36JkOoFFqk8oJOmYgRzteYMcuvA7100o3unGRB0c",
       "received": "2024-03-26T10:49:44.052121703+07:00",
-      "payload": ""
+      "payload": {"trackingId": "someAlphanumericId123"}
     },
-    {
-      "id": "Activity_0klp94o",
-      "subject": "WORKFLOW.default.State.Job.Complete.ServiceTask",
-      "received": "2024-03-26T10:49:44.085036935+07:00",
-      "payload": ""
-    },
-    {
-      "id": "Activity_10efrd7",
-      "subject": "WORKFLOW.default.State.Job.Execute.ServiceTask.3QQ36JkOoFFqk8oJOmYgRzteYMcuvA7100o3unGRB0c",
-      "received": "2024-03-26T10:49:44.23079726+07:00",
-      "payload": ""
-    },
-    {
-      "id": "Activity_10efrd7",
-      "subject": "WORKFLOW.default.State.Job.Complete.ServiceTask",
-      "received": "2024-03-26T10:49:44.262130913+07:00",
-      "payload": ""
-    }
   ]
 }
 ```
@@ -76,6 +62,8 @@
 | Prod 	| GET https://workflow.yalc.live/workflow/:id/logs  	|
 
 ### User Task
+
+#### Completing a pending User Task UI Form
 
 ```mermaid
 sequenceDiagram
@@ -90,11 +78,31 @@ sequenceDiagram
     F ->> B: POST /workflow
     Note over B: When State Machine is at User Task, <br> waits for further request from Front-end
     F ->> B: GET /workflow/:id/logs
-    B -->> F: Workflow progress
-    Note over F: Update Workflow State
+    B -->> F: Workflow progress (SSE)
+    Note over F: Update Workflow State and Gather Tracking Id <br> for User Tasks.
     F -->> U: Prompt user for interaction
     U ->> F: User interact with UI Component <br> linked w/ User Task
-    F ->> B: POST /workflow/:taskId/complete
+    F ->> B: POST /workflow/:trackingId/complete
     Note over B: Complete the User Task and continue
 
 ```
+
+#### API Spec
+
+| Mode 	| Endpoint                              	        |
+|:----:	|---------------------------------------	        |
+|  Dev 	| POST http://localhost:80/workflow/:trackingId/complete	        |
+| Prod 	| POST https://workflow.yalc.live/workflow/:trackingId/complete  	|
+
+- Sample Payload: `application/json`
+
+```json
+{
+    "assignee": "mrbean",
+    "vars": {
+        "Firstname": "bean"
+    }
+}
+```
+
+
