@@ -3,9 +3,9 @@
 - Core engine: SHAR
 - Communication & durable execution: NATS
 
-### Launch workflow
+## Launch workflow
 
-#### API Spec
+### API Spec
 
 | Mode 	| Endpoint                              	|
 |:----:	|---------------------------------------	|
@@ -30,9 +30,9 @@
 | workflow_id 	|    Yes   	| string 	|                               Process ID for correlation                          	|
 
 
-### Workflow Tracking
+## Workflow Tracking
 
-#### Technical Approach
+### Technical Approach
 - Current communication approach is SSE.
 - Event format:
 ```
@@ -54,16 +54,16 @@ data: <json stringify - see below>
   ]
 }
 ```
-#### API Spec
+### API Spec
 
 | Mode 	| Endpoint                              	        |
 |:----:	|---------------------------------------	        |
 |  Dev 	| GET http://localhost:80/workflow/:id/logs 	        |
 | Prod 	| GET https://workflow.yalc.live/workflow/:id/logs  	|
 
-### User Task
+## User Task
 
-#### Completing a pending User Task UI Form
+### Completing a pending User Task UI Form
 
 ```mermaid
 sequenceDiagram
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ```
 
-#### API Spec
+### API Spec
 
 | Mode 	| Endpoint                              	        |
 |:----:	|---------------------------------------	        |
