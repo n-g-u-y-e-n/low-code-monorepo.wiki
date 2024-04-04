@@ -1,3 +1,8 @@
+# Problem & Solution
+- Approach: User per schema
+- We need to manage the Postgres instance itself (Create Table, Create Role,...) --> Use postgres-meta
+- PostgREST can expose each schema data (per user data).
+
 # Architecture
 
 ## Tech-stack
@@ -17,9 +22,9 @@ graph LR
   subgraph "Internal Components"
 
     A[Table API] -- Allocate Instances --> B[PostgREST]
-    A -- Allocate Instances --> D[postgres-meta]
-    A -- Allocate Instances --> C[Postgres 16]
-    B -- RESTful API for data --> C
+    A -- /pg Endpoint --> D[postgres-meta]
+    A -- /rest/:schema --> B
+    B -- Expose RESTful API for data --> C[Postgres 16]
     D -- RESTful API for managing Postgres --> C
   end
   S -- `/table` Endpoint --> A
