@@ -37,7 +37,7 @@
 - Event format:
 ```
 event: <trackingId>-status
-data: <>
+data: <json stringify - see below>
 ```
 - Sample data:
 ```json
