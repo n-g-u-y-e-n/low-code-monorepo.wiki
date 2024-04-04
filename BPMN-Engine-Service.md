@@ -49,7 +49,7 @@ data: <>
       "id": "Activity_0klp94o",
       "subject": "WORKFLOW.default.State.Job.Execute.ServiceTask.3QQ36JkOoFFqk8oJOmYgRzteYMcuvA7100o3unGRB0c",
       "received": "2024-03-26T10:49:44.052121703+07:00",
-      "payload": {"trackingId": "someAlphanumericId123"}
+      "payload": "someAlphanumericId123"
     },
   ]
 }
