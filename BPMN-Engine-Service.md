@@ -78,10 +78,15 @@ sequenceDiagram
     F ->> B: POST /workflow
     Note over B: When State Machine is at User Task, <br> waits for further request from Front-end
     F ->> B: GET /workflow/:id/logs
+    par Backend to Frontend
     B -->> F: Workflow progress (SSE)
+    and Frontend to User
     Note over F: Update Workflow State and Gather Tracking Id <br> for User Tasks.
+    loop
     F -->> U: Prompt user for interaction
     U ->> F: User interact with UI Component <br> linked w/ User Task
+    end
+    end
     F ->> B: POST /workflow/:trackingId/complete
     Note over B: Complete the User Task and continue
 
