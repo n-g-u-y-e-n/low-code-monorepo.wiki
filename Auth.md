@@ -1,3 +1,18 @@
+## Endpoints
+### Authentication
+- `api/v1/google`: Initialize Google OAuth
+- `api/v1/google/callback`: Callback for code exchange
+- `api/v1/validate/token`: JWT Token validation (200 if valid token, else invalid).
+
+### Token Management
+- `api/v1/access_token/google`: Get Google access token with scope given at consent page during sign up.
+  - AuthZ: `Bearer Token`
+```json
+{
+   "access_token": "...."
+}
+```
+
 ## Access Token access scheme for third party OAuth (Google)
 
 ```mermaid
