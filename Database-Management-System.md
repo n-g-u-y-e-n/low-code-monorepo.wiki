@@ -30,6 +30,75 @@ graph LR
   S -- `/table` Endpoint --> A
 ```
 
+## Operator
 
+| Operator            | SQL                   |
+| ------------------- | --------------------- |
+| =                   | =                     |
+| !=                  | !=                    |
+| >                   | >                     |
+| <                   | <                     |
+| >=                  | >=                    |
+| <=                  | <=                    |
+| contains            | LIKE '%char%'         |
+| begins with         | LIKE 'char%'          |
+| ends with           | LIKE '%char'          |
+| does not contain    | not LIKE '%char%'     |
+| does not begin with | not LIKE 'char%'      |
+| does not end with   | not LIKE '%char'      |
+| in                  | IN (p1, p3)           |
+| not in              | not IN (p1, p3)       |
+| between             | BETWEEN p1 and p3     |
+| not                 | not BETWEEN p1 and p3 |
+
+## Join Table
+
+- **and**, **or**
+
+## Example
+
+- Query SQL like
+
+```sql
+(TABLE1.firstName like 'John%' and (TABLE2.age = '22' or TABLE2.isMusician = TRUE))
+```
+
+```json
+{
+  "combinator": "and",
+  "not": false,
+  "rules": [
+    {
+      "field": "TABLE1.firstName",
+      "operator": "beginsWith",
+      "valueSource": "value",
+      "value": "John"
+    },
+    {
+      "rules": [
+        {
+          "field": "TABLE2.age",
+          "operator": "=",
+          "valueSource": "value",
+          "value": "22"
+        },
+        {
+          "field": "TABLE2.isMusician",
+          "operator": "=",
+          "valueSource": "value",
+          "value": true
+        }
+      ],
+      "combinator": "or",
+      "not": false
+    }
+  ],
+  "groupBy": "",
+  // other fields if needed
+  ...
+}
+```
+
+- Fields format: `TABLENAME.columnId`
 
 
