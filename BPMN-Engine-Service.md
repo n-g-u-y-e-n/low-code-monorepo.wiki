@@ -105,7 +105,7 @@ sequenceDiagram
 {
     "assignee": "mrbean",
     "vars": {
-        "Firstname": "bean"
+        <workflowId_formId_fieldId>: "bean"
     }
 }
 ```
