@@ -102,3 +102,25 @@ graph LR
 - Fields format: `TABLENAME.columnId`
 
 
+# API Spec
+
+## Managing Database
+
+### Create Database
+### List Tables
+### Create Table
+### Delete Table
+
+
+## Managing Table
+
+### Query Table
+
+
+### Insert Rows
+### Update Rows
+### Delete Rows
+
+### Create Columns
+### Delete Columns
+
