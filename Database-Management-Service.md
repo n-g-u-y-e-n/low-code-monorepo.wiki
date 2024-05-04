@@ -444,8 +444,130 @@ POST /projects/:projectId/tables/:tableId/rows
 
 
 ### Update Rows
+
+```http
+PATCH /projects/:projectId/tables/:tableId/rows
+Content-Type: application/json
+[
+    {
+        "id": "1",
+        "values": {
+            "J765hgN9ckKff3zD2tbmLf": "15000",
+            "J1hMDE3HoFNJp7ULAcGoKU": "John Loe"
+        }
+    },
+    {
+        "id": "3",
+        "values": {
+            "J765hgN9ckKff3zD2tbmLf": "260000",
+            "J1hMDE3HoFNJp7ULAcGoKU": "John Loe"
+        }
+    }
+]
+```
+
+- Sample Response: `201 Created`
+
+
 ### Delete Rows
 
+```http
+DELETE /projects/:projectId/tables/:tableId/rows
+Content-Type: application/json
+{
+    "ids": [
+        1,
+        3
+    ]
+}
+```
+
+- Sample Response: `201 Created`
+
 ### Create Columns
+
+```http
+POST /projects/:projectId/tables/:tableId/columns
+
+Content-Type: application/json
+
+{
+    "columns": [
+        {
+            "name": "Aasa",
+            "type": "currency"
+        },
+        {
+            "name": "Ad",
+            "type": "datetime"
+        }
+    ]
+}
+```
+
+- Sample Response:
+
+```json
+{
+    "name": "Test4",
+    "columns": [
+        {
+            "id": "l4uSZpXMvsQGil35vhDKAm",
+            "name": "OfString",
+            "type": "string"
+        },
+        {
+            "id": "eE8ol2L9zVRG1lcbuq5F93",
+            "name": "OfMoney",
+            "type": "currency"
+        },
+        {
+            "id": "M9D8ekCXnogkbX1K5PeSDJ",
+            "name": "OfBool",
+            "type": "boolean"
+        },
+        {
+            "id": "evgVgfnJAnM9N7GsygVXwr",
+            "name": "OfDate",
+            "type": "date"
+        },
+        {
+            "id": "ZThUNLC5uaMQJmeUAwpoHr",
+            "name": "OfInt",
+            "type": "integer"
+        },
+        {
+            "id": "AKlCjMCn5vf5FiNdKEgt9U",
+            "name": "OfDateTime",
+            "type": "datetime"
+        },
+        {
+            "id": "oKysH8nEwjmLpjoFlLPgVB",
+            "name": "OfTime",
+            "type": "time"
+        },
+        {
+            "id": "jXTspQroei5fw74KCPxol6",
+            "name": "Aasa",
+            "type": "currency"
+        },
+        {
+            "id": "FQTPwzkfEtQ2hD6wZN3CFJ",
+            "name": "Ad",
+            "type": "datetime"
+        }
+    ]
+}
+```
+
 ### Delete Columns
+
+```http
+DELETE /projects/:projectId/tables/:tableId/columns
+
+Content-Type: application/json
+
+
+```
+
 
