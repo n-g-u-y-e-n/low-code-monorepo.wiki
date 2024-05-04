@@ -567,7 +567,14 @@ DELETE /projects/:projectId/tables/:tableId/columns
 
 Content-Type: application/json
 
+{
+    "ids": [
+        "Ns9JnseqvaUx88MtZ1pLVx"
+    ]
+}
 
 ```
+
+- Sample Response: `201 Created`
 
 
