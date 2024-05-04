@@ -411,9 +411,38 @@ POST /projects/:projectsId/tables/:tablesId
 }
 ```
 
-
-
 ### Insert Rows
+
+```http
+POST /projects/:projectId/tables/:tableId/rows
+```
+
+- AuthZ: `Bearer Token`
+
+- Sample Request:
+
+```json
+{
+    "rows": [
+        {
+            "l4uSZpXMvsQGil35vhDKAm": "John Doe",
+            "eE8ol2L9zVRG1lcbuq5F93": "15000.532",
+            "M9D8ekCXnogkbX1K5PeSDJ": "true",
+            "evgVgfnJAnM9N7GsygVXwr": "2024-06-02",
+            "ZThUNLC5uaMQJmeUAwpoHr": "2",
+            "AKlCjMCn5vf5FiNdKEgt9U": "2024-06-02 15:40:03",
+            "oKysH8nEwjmLpjoFlLPgVB": "15:04:03"
+        }
+    ]
+}
+```
+- Sample Response:
+
+```http
+201 Created
+```
+
+
 ### Update Rows
 ### Delete Rows
 
