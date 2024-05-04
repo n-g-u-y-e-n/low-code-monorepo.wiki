@@ -261,7 +261,7 @@ GET /projects/:projectId/manage/tables
 ### Create Table
 
 ```http
-POST projects/:projectId/manage/tables
+POST /projects/:projectId/manage/tables
 ```
 
 - AuthZ: `Bearer Token`
@@ -314,7 +314,7 @@ POST projects/:projectId/manage/tables
 ### Delete Table
 
 ```http
-DELETE projects/:projectId/manage/tables
+DELETE /projects/:projectId/manage/tables
 ```
 
 - AuthZ: `Bearer Token`
@@ -323,6 +323,94 @@ DELETE projects/:projectId/manage/tables
 ## Managing Table
 
 ### Query Table
+
+```http
+POST /projects/:projectsId/tables/:tablesId
+```
+
+- AuthZ: `Bearer Token`
+- Sample Request:
+
+```json
+{
+    "sql": "( \"AKlCjMCn5vf5FiNdKEgt9U\" = ? )",
+    "params": [
+    "2024-06-02T15:40:03"
+    ]
+}
+```
+
+- Sample Repsonse:
+
+```json
+{
+    "columns": [
+        {
+            "id": "id",
+            "name": "id",
+            "type": "integer"
+        },
+        {
+            "id": "l4uSZpXMvsQGil35vhDKAm",
+            "name": "l4uSZpXMvsQGil35vhDKAm",
+            "type": "string"
+        },
+        {
+            "id": "eE8ol2L9zVRG1lcbuq5F93",
+            "name": "eE8ol2L9zVRG1lcbuq5F93",
+            "type": "currency"
+        },
+        {
+            "id": "M9D8ekCXnogkbX1K5PeSDJ",
+            "name": "M9D8ekCXnogkbX1K5PeSDJ",
+            "type": "boolean"
+        },
+        {
+            "id": "evgVgfnJAnM9N7GsygVXwr",
+            "name": "evgVgfnJAnM9N7GsygVXwr",
+            "type": "date"
+        },
+        {
+            "id": "ZThUNLC5uaMQJmeUAwpoHr",
+            "name": "ZThUNLC5uaMQJmeUAwpoHr",
+            "type": "integer"
+        },
+        {
+            "id": "AKlCjMCn5vf5FiNdKEgt9U",
+            "name": "AKlCjMCn5vf5FiNdKEgt9U",
+            "type": "datetime"
+        },
+        {
+            "id": "oKysH8nEwjmLpjoFlLPgVB",
+            "name": "oKysH8nEwjmLpjoFlLPgVB",
+            "type": "time"
+        }
+    ],
+    "rows": [
+        [
+            "1",
+            "John Doe",
+            "15000",
+            "true",
+            "2024-06-02 00:00:00",
+            "2",
+            "2024-06-02 15:40:03",
+            "15:04:03"
+        ],
+        [
+            "2",
+            "John Doe",
+            "15000.532",
+            "true",
+            "2024-06-02 00:00:00",
+            "2",
+            "2024-06-02 15:40:03",
+            "15:04:03"
+        ]
+    ]
+}
+```
+
 
 
 ### Insert Rows
