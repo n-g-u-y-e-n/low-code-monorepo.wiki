@@ -164,11 +164,161 @@ POST /projects/:projectId/manage/tables
 
 ### List Tables
 
+```http
+GET /projects/:projectId/manage/tables
+```
 
+- AuthZ: `Bearer Token`
+- Sample Response:
+
+```json
+[
+    {
+        "tid": "b6f604ae-0646-455b-b583-23a1f90a52e8",
+        "name": "Test4",
+        "columns": [
+            {
+                "id": "l4uSZpXMvsQGil35vhDKAm",
+                "name": "OfString",
+                "type": "string"
+            },
+            {
+                "id": "eE8ol2L9zVRG1lcbuq5F93",
+                "name": "OfMoney",
+                "type": "currency"
+            },
+            {
+                "id": "M9D8ekCXnogkbX1K5PeSDJ",
+                "name": "OfBool",
+                "type": "boolean"
+            },
+            {
+                "id": "evgVgfnJAnM9N7GsygVXwr",
+                "name": "OfDate",
+                "type": "date"
+            },
+            {
+                "id": "ZThUNLC5uaMQJmeUAwpoHr",
+                "name": "OfInt",
+                "type": "integer"
+            },
+            {
+                "id": "AKlCjMCn5vf5FiNdKEgt9U",
+                "name": "OfDateTime",
+                "type": "datetime"
+            },
+            {
+                "id": "oKysH8nEwjmLpjoFlLPgVB",
+                "name": "OfTime",
+                "type": "time"
+            }
+        ]
+    },
+    {
+        "tid": "5c2089c6-8eee-4041-9b3e-f5cb8d90ab49",
+        "name": "Test5",
+        "columns": [
+            {
+                "id": "RtxebQp6HBiCSaxBLxQ8Se",
+                "name": "OfString",
+                "type": "string"
+            },
+            {
+                "id": "fXkE24lBtaSyoME8ja5HNE",
+                "name": "OfMoney",
+                "type": "currency"
+            },
+            {
+                "id": "mljZy7aLlxw7a43tqVLQaV",
+                "name": "OfBool",
+                "type": "boolean"
+            },
+            {
+                "id": "ciwu88RKiaFqUnVBtDy4lt",
+                "name": "OfDate",
+                "type": "date"
+            },
+            {
+                "id": "QMsDDy5JfK517KqbnC4tc6",
+                "name": "OfInt",
+                "type": "integer"
+            },
+            {
+                "id": "cD7goQheeKQfwlltHTnJ2k",
+                "name": "OfDateTime",
+                "type": "datetime"
+            },
+            {
+                "id": "oGRMDQb9xFRmuDJFMP1cQC",
+                "name": "OfTime",
+                "type": "time"
+            }
+        ]
+    }
+]
+```
 
 ### Create Table
+
+```http
+POST projects/:projectId/manage/tables
+```
+
+- AuthZ: `Bearer Token`
+- Sample Response:
+
+```json
+{
+    "tid": "137200fe-001a-490e-8597-e4c43c68755a",
+    "name": "Test6",
+    "columns": [
+        {
+            "id": "CFndXl1p5kMy7aLM6F4BQs",
+            "name": "OfString",
+            "type": "string"
+        },
+        {
+            "id": "FvFEXD9luCCBzaUhgEu2BA",
+            "name": "OfMoney",
+            "type": "currency"
+        },
+        {
+            "id": "gk6VnJrK9ip5u6dJwrszt8",
+            "name": "OfBool",
+            "type": "boolean"
+        },
+        {
+            "id": "d2ejBRbx6b8GeBd4ZAxEhG",
+            "name": "OfDate",
+            "type": "date"
+        },
+        {
+            "id": "kH1Lmo9V57klv6x7KMEaGG",
+            "name": "OfInt",
+            "type": "integer"
+        },
+        {
+            "id": "lJGLa1h719zwECvG8jUeJB",
+            "name": "OfDateTime",
+            "type": "datetime"
+        },
+        {
+            "id": "NJz8XVakvTTCLlo6DRGxi5",
+            "name": "OfTime",
+            "type": "time"
+        }
+    ]
+}
+```
+
 ### Delete Table
 
+```http
+DELETE projects/:projectId/manage/tables
+```
+
+- AuthZ: `Bearer Token`
+- Sample Response: `201`
 
 ## Managing Table
 
