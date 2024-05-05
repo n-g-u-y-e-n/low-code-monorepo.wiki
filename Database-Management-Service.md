@@ -219,7 +219,7 @@ Content-Type: application/json
 
     {
         "table": {
-            "name": "Test6",
+            "name": "Test7",
             "columns": [
                 {
                     "name": "OfString",
@@ -248,10 +248,16 @@ Content-Type: application/json
                 {
                     "name": "OfTime",
                     "type": "time"
+                },
+                {
+                    "name": "OfLink",
+                    "type": "link",
+                    "reference": "b6f604ae-0646-455b-b583-23a1f90a52e8"
                 }
             ]
         }
     }
+
 ```
 
 - AuthZ: `Bearer Token`
@@ -297,6 +303,12 @@ Content-Type: application/json
             "id": "NJz8XVakvTTCLlo6DRGxi5",
             "name": "OfTime",
             "type": "time"
+        },
+        {
+            "id": "DZlxi8GQxlVJMUTXXze9iP",
+            "name": "OfLink",
+            "type": "link",
+            "reference": "b6f604ae-0646-455b-b583-23a1f90a52e8"
         }
     ]
 }
