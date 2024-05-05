@@ -316,7 +316,7 @@ DELETE /projects/:projectId/manage/tables
 ### Query Table
 
 ```http
-POST /projects/:projectsId/tables/:tablesId
+POST /projects/:projectsId/tables/:tablesId/query
 ```
 
 - AuthZ: `Bearer Token`
