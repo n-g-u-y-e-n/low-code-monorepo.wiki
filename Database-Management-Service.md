@@ -215,9 +215,47 @@ GET /projects/:projectId/manage/tables
 
 ```http
 POST /projects/:projectId/manage/tables
+Content-Type: application/json
+
+    {
+        "table": {
+            "name": "Test6",
+            "columns": [
+                {
+                    "name": "OfString",
+                    "type": "string"
+                },
+                {
+                    "name": "OfMoney",
+                    "type": "currency"
+                },
+                {
+                    "name": "OfBool",
+                    "type": "boolean"
+                },
+                {
+                    "name": "OfDate",
+                    "type": "date"
+                },
+                {
+                    "name": "OfInt",
+                    "type": "integer"
+                },
+                {
+                    "name": "OfDateTime",
+                    "type": "datetime"
+                },
+                {
+                    "name": "OfTime",
+                    "type": "time"
+                }
+            ]
+        }
+    }
 ```
 
 - AuthZ: `Bearer Token`
+
 - Sample Response:
 
 ```json
