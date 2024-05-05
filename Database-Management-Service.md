@@ -109,58 +109,11 @@ graph LR
 ### Create Database
 
 ```http
-POST /projects/:projectId/manage/tables
+POST /projects/:projectId/manage/databases
 ```
 - AuthZ: Bearer Token
-- Sample Payload (`application/json`):
 
-```json
-{
-    "table": {
-        "name": "Test4",
-        "columns": [
-            {
-                "name": "OfString",
-                "type": "string"
-            },
-            {
-                "name": "OfMoney",
-                "type": "currency"
-            },
-            {
-                "name": "OfBool",
-                "type": "boolean"
-            },
-            {
-                "name": "OfDate",
-                "type": "date"
-            },
-            {
-                "name": "OfInt",
-                "type": "integer"
-            },
-            {
-                "name": "OfDateTime",
-                "type": "datetime"
-            },
-            {
-                "name": "OfTime",
-                "type": "time"
-            }
-        ]
-    }
-}
-```
-
-- Sample Response:
-
-  - 201 Created:
-
-```json
-
-
-
-```
+- Sample Response: `201 Created`
 
 ### List Tables
 
