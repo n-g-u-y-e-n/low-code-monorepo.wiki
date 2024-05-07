@@ -252,7 +252,10 @@ Content-Type: application/json
                 {
                     "name": "OfLink",
                     "type": "link",
-                    "reference": "b6f604ae-0646-455b-b583-23a1f90a52e8"
+                    "reference": {
+                         "table_id": "b6f604ae-0646-455b-b583-23a1f90a52e8",
+                         "column_id": "bpGunFLMaxeFv9UMnZCKUK"
+                    }
                 }
             ]
         }
@@ -308,7 +311,10 @@ Content-Type: application/json
             "id": "DZlxi8GQxlVJMUTXXze9iP",
             "name": "OfLink",
             "type": "link",
-            "reference": "b6f604ae-0646-455b-b583-23a1f90a52e8"
+            "reference": {
+                "table_id": "b6f604ae-0646-455b-b583-23a1f90a52e8",
+                "column_id": ""
+            }
         }
     ]
 }
