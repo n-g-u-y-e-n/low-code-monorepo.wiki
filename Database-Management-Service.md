@@ -435,6 +435,7 @@ POST /projects/:projectId/tables/:tableId/rows
             "ZThUNLC5uaMQJmeUAwpoHr": "2",
             "AKlCjMCn5vf5FiNdKEgt9U": "2024-06-02 15:40:03",
             "oKysH8nEwjmLpjoFlLPgVB": "15:04:03"
+            "UgQ8qsw7iND4ASz2AUqydT": "[1,2,3]"
         }
     ]
 }
