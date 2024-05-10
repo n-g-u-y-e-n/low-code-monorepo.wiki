@@ -115,6 +115,55 @@ POST /projects/:projectId/manage/databases
 
 - Sample Response: `201 Created`
 
+### Get Table Info
+```http
+GET /projects/:projectId/manage/tables/:tableId
+```
+
+- AuthZ: `Bearer Token`
+- Sample Response:
+
+```json
+{
+    "tid": "mqmzwblmxi3",
+    "name": "campaign___participants",
+    "label": "Campaign Participants",
+    "columns": [
+        {
+            "id": "cxjcw85ncos",
+            "name": "id",
+            "label": "id",
+            "type": "primary_key"
+        },
+        {
+            "id": "cdsmmk7esgp",
+            "name": "name",
+            "label": "Name",
+            "type": "string"
+        },
+        {
+            "id": "cj99pzkmp6t",
+            "name": "phone___number",
+            "label": "Phone Number",
+            "type": "string"
+        },
+        {
+            "id": "cpw5wafg6hx",
+            "name": "survey____spending",
+            "label": "Survey - Spending",
+            "type": "string"
+        },
+        {
+            "id": "cogydb45mnu",
+            "name": "link___to___feedback",
+            "label": "Link To Feedback",
+            "type": "link"
+        }
+    ],
+    "mm": false
+}
+```
+
 ### List Tables
 
 ```http
@@ -127,135 +176,108 @@ GET /projects/:projectId/manage/tables
 ```json
 [
     {
-        "tid": "b6f604ae-0646-455b-b583-23a1f90a52e8",
-        "name": "Test4",
+        "tid": "mqmzwblmxi3",
+        "name": "campaign___participants",
+        "label": "Campaign Participants",
         "columns": [
             {
-                "id": "l4uSZpXMvsQGil35vhDKAm",
-                "name": "OfString",
+                "id": "cxjcw85ncos",
+                "name": "id",
+                "label": "id",
+                "type": "primary_key"
+            },
+            {
+                "id": "cdsmmk7esgp",
+                "name": "name",
+                "label": "Name",
                 "type": "string"
             },
             {
-                "id": "eE8ol2L9zVRG1lcbuq5F93",
-                "name": "OfMoney",
-                "type": "currency"
+                "id": "cj99pzkmp6t",
+                "name": "phone___number",
+                "label": "Phone Number",
+                "type": "string"
             },
             {
-                "id": "M9D8ekCXnogkbX1K5PeSDJ",
-                "name": "OfBool",
-                "type": "boolean"
+                "id": "cpw5wafg6hx",
+                "name": "survey____spending",
+                "label": "Survey - Spending",
+                "type": "string"
             },
             {
-                "id": "evgVgfnJAnM9N7GsygVXwr",
-                "name": "OfDate",
-                "type": "date"
-            },
-            {
-                "id": "ZThUNLC5uaMQJmeUAwpoHr",
-                "name": "OfInt",
-                "type": "integer"
-            },
-            {
-                "id": "AKlCjMCn5vf5FiNdKEgt9U",
-                "name": "OfDateTime",
-                "type": "datetime"
-            },
-            {
-                "id": "oKysH8nEwjmLpjoFlLPgVB",
-                "name": "OfTime",
-                "type": "time"
+                "id": "cogydb45mnu",
+                "name": "link___to___feedback",
+                "label": "Link To Feedback",
+                "type": "link"
             }
-        ]
+        ],
+        "mm": false
     },
     {
-        "tid": "5c2089c6-8eee-4041-9b3e-f5cb8d90ab49",
-        "name": "Test5",
+        "tid": "mcth4ale8v5",
+        "name": "campaign___feedback",
+        "label": "Campaign Feedback",
         "columns": [
             {
-                "id": "RtxebQp6HBiCSaxBLxQ8Se",
-                "name": "OfString",
+                "id": "cgt2hibgwdb",
+                "name": "id",
+                "label": "id",
+                "type": "primary_key"
+            },
+            {
+                "id": "cduupahle5q",
+                "name": "name",
+                "label": "Name",
                 "type": "string"
             },
             {
-                "id": "fXkE24lBtaSyoME8ja5HNE",
-                "name": "OfMoney",
-                "type": "currency"
+                "id": "cf5oxgag7hi",
+                "name": "phone___number",
+                "label": "Phone Number",
+                "type": "string"
             },
             {
-                "id": "mljZy7aLlxw7a43tqVLQaV",
-                "name": "OfBool",
-                "type": "boolean"
+                "id": "cepe59efwn5",
+                "name": "comments",
+                "label": "Comments",
+                "type": "string"
             },
             {
-                "id": "ciwu88RKiaFqUnVBtDy4lt",
-                "name": "OfDate",
-                "type": "date"
-            },
-            {
-                "id": "QMsDDy5JfK517KqbnC4tc6",
-                "name": "OfInt",
-                "type": "integer"
-            },
-            {
-                "id": "cD7goQheeKQfwlltHTnJ2k",
-                "name": "OfDateTime",
-                "type": "datetime"
-            },
-            {
-                "id": "oGRMDQb9xFRmuDJFMP1cQC",
-                "name": "OfTime",
-                "type": "time"
+                "id": "cnzow1qbkgb",
+                "name": "campaign___participants_cxh7wvcuvsy",
+                "label": "Campaign Participants",
+                "type": "link"
             }
-        ]
+        ],
+        "mm": false
     }
 ]
 ```
 
 ### Create Table
 
+> [!CAUTION]
+> Do not create link column in Create Table request, they are meant to be created individually.
+
 ```http
 POST /projects/:projectId/manage/tables
 Content-Type: application/json
 
-    {
+     {
         "table": {
-            "name": "Test7",
+            "label": "Campaign Participants",
             "columns": [
                 {
-                    "name": "OfString",
+                    "label": "Name",
                     "type": "string"
                 },
                 {
-                    "name": "OfMoney",
-                    "type": "currency"
+                    "label": "Phone Number",
+                    "type": "string"
                 },
                 {
-                    "name": "OfBool",
-                    "type": "boolean"
-                },
-                {
-                    "name": "OfDate",
-                    "type": "date"
-                },
-                {
-                    "name": "OfInt",
-                    "type": "integer"
-                },
-                {
-                    "name": "OfDateTime",
-                    "type": "datetime"
-                },
-                {
-                    "name": "OfTime",
-                    "type": "time"
-                },
-                {
-                    "name": "OfLink",
-                    "type": "link",
-                    "reference": {
-                         "table_id": "b6f604ae-0646-455b-b583-23a1f90a52e8",
-                         "column_id": "bpGunFLMaxeFv9UMnZCKUK"
-                    }
+                    "label": "Survey - Spending",
+                    "type": "string"
                 }
             ]
         }
@@ -269,59 +291,42 @@ Content-Type: application/json
 
 ```json
 {
-    "tid": "137200fe-001a-490e-8597-e4c43c68755a",
-    "name": "Test6",
+    "tid": "mcth4ale8v5",
+    "name": "campaign___feedback",
+    "label": "Campaign Feedback",
     "columns": [
         {
-            "id": "CFndXl1p5kMy7aLM6F4BQs",
-            "name": "OfString",
+            "id": "cgt2hibgwdb",
+            "name": "id",
+            "label": "id",
+            "type": "primary_key"
+        },
+        {
+            "id": "cduupahle5q",
+            "name": "name",
+            "label": "Name",
             "type": "string"
         },
         {
-            "id": "FvFEXD9luCCBzaUhgEu2BA",
-            "name": "OfMoney",
-            "type": "currency"
+            "id": "cf5oxgag7hi",
+            "name": "phone___number",
+            "label": "Phone Number",
+            "type": "string"
         },
         {
-            "id": "gk6VnJrK9ip5u6dJwrszt8",
-            "name": "OfBool",
-            "type": "boolean"
-        },
-        {
-            "id": "d2ejBRbx6b8GeBd4ZAxEhG",
-            "name": "OfDate",
-            "type": "date"
-        },
-        {
-            "id": "kH1Lmo9V57klv6x7KMEaGG",
-            "name": "OfInt",
-            "type": "integer"
-        },
-        {
-            "id": "lJGLa1h719zwECvG8jUeJB",
-            "name": "OfDateTime",
-            "type": "datetime"
-        },
-        {
-            "id": "NJz8XVakvTTCLlo6DRGxi5",
-            "name": "OfTime",
-            "type": "time"
-        },
-        {
-            "id": "DZlxi8GQxlVJMUTXXze9iP",
-            "name": "OfLink",
-            "type": "link",
-            "reference": {
-                "table_id": "b6f604ae-0646-455b-b583-23a1f90a52e8",
-                "column_id": ""
-            }
+            "id": "cepe59efwn5",
+            "name": "comments",
+            "label": "Comments",
+            "type": "string"
         }
-    ]
+    ],
+    "mm": false
 }
 ```
 
 ### Delete Table
-
+> [!WARNING]
+> Not refactored in the new version. May not work correctly
 ```http
 DELETE /projects/:projectId/manage/tables
 ```
@@ -342,9 +347,9 @@ POST /projects/:projectsId/tables/:tablesId/query
 
 ```json
 {
-    "sql": "( \"AKlCjMCn5vf5FiNdKEgt9U\" = ? )",
+    "sql": "( name = ? )",
     "params": [
-    "2024-06-02T15:40:03"
+        "John Doeeew"
     ]
 }
 ```
@@ -353,70 +358,36 @@ POST /projects/:projectsId/tables/:tablesId/query
 
 ```json
 {
-    "columns": [
+    "data": [
         {
-            "id": "id",
-            "name": "id",
-            "type": "integer"
+            "id": 13,
+            "link___to___feedback": {
+                "count": 1,
+                "children_ids": [
+                    1
+                ]
+            },
+            "name": "John Doeeew",
+            "phone___number": "00333311111",
+            "survey____spending": "160000"
         },
         {
-            "id": "l4uSZpXMvsQGil35vhDKAm",
-            "name": "l4uSZpXMvsQGil35vhDKAm",
-            "type": "string"
-        },
-        {
-            "id": "eE8ol2L9zVRG1lcbuq5F93",
-            "name": "eE8ol2L9zVRG1lcbuq5F93",
-            "type": "currency"
-        },
-        {
-            "id": "M9D8ekCXnogkbX1K5PeSDJ",
-            "name": "M9D8ekCXnogkbX1K5PeSDJ",
-            "type": "boolean"
-        },
-        {
-            "id": "evgVgfnJAnM9N7GsygVXwr",
-            "name": "evgVgfnJAnM9N7GsygVXwr",
-            "type": "date"
-        },
-        {
-            "id": "ZThUNLC5uaMQJmeUAwpoHr",
-            "name": "ZThUNLC5uaMQJmeUAwpoHr",
-            "type": "integer"
-        },
-        {
-            "id": "AKlCjMCn5vf5FiNdKEgt9U",
-            "name": "AKlCjMCn5vf5FiNdKEgt9U",
-            "type": "datetime"
-        },
-        {
-            "id": "oKysH8nEwjmLpjoFlLPgVB",
-            "name": "oKysH8nEwjmLpjoFlLPgVB",
-            "type": "time"
+            "id": 15,
+            "link___to___feedback": {
+                "count": 2,
+                "children_ids": [
+                    1,
+                    6
+                ]
+            },
+            "name": "John Doeeew",
+            "phone___number": "00333311111",
+            "survey____spending": "160000"
         }
     ],
-    "rows": [
-        [
-            "1",
-            "John Doe",
-            "15000",
-            "true",
-            "2024-06-02 00:00:00",
-            "2",
-            "2024-06-02 15:40:03",
-            "15:04:03"
-        ],
-        [
-            "2",
-            "John Doe",
-            "15000.532",
-            "true",
-            "2024-06-02 00:00:00",
-            "2",
-            "2024-06-02 15:40:03",
-            "15:04:03"
-        ]
-    ]
+    "pageInfo": {
+        "totalCount": 2
+    }
 }
 ```
 
@@ -434,18 +405,13 @@ POST /projects/:projectId/tables/:tableId/rows
 {
     "rows": [
         {
-            "l4uSZpXMvsQGil35vhDKAm": "John Doe",
-            "eE8ol2L9zVRG1lcbuq5F93": "15000.532",
-            "M9D8ekCXnogkbX1K5PeSDJ": "true",
-            "evgVgfnJAnM9N7GsygVXwr": "2024-06-02",
-            "ZThUNLC5uaMQJmeUAwpoHr": "2",
-            "AKlCjMCn5vf5FiNdKEgt9U": "2024-06-02 15:40:03",
-            "oKysH8nEwjmLpjoFlLPgVB": "15:04:03"
-            "UgQ8qsw7iND4ASz2AUqydT": "[1,2,3]"
+            "name": "John Doeeew",
+            "phone___number": "00333311111",
+            "survey____spending": "160000",
+            "link___to___feedback": "[1,6]"
         }
     ]
-}
-```
+}```
 - Sample Response:
 
 ```http
@@ -458,22 +424,15 @@ POST /projects/:projectId/tables/:tableId/rows
 ```http
 PATCH /projects/:projectId/tables/:tableId/rows
 Content-Type: application/json
-[
-    {
-        "id": "1",
-        "values": {
-            "J765hgN9ckKff3zD2tbmLf": "15000",
-            "J1hMDE3HoFNJp7ULAcGoKU": "John Loe"
+{
+    "data": [
+        {
+            "id": "13",
+            "name": "John Doe12",
+            "link___to___feedback": "[1,2,3]"
         }
-    },
-    {
-        "id": "3",
-        "values": {
-            "J765hgN9ckKff3zD2tbmLf": "260000",
-            "J1hMDE3HoFNJp7ULAcGoKU": "John Loe"
-        }
-    }
-]
+    ]
+}
 ```
 
 - Sample Response: `201 Created`
@@ -504,12 +463,11 @@ Content-Type: application/json
 {
     "columns": [
         {
-            "name": "Aasa",
-            "type": "currency"
-        },
-        {
-            "name": "Ad",
-            "type": "datetime"
+            "label": "Link To Feedback",
+            "type": "link",
+            "reference": {
+                "table_id": "mcth4ale8v5"
+            }
         }
     ]
 }
@@ -519,58 +477,49 @@ Content-Type: application/json
 
 ```json
 {
-    "name": "Test4",
+    "tid": "mqmzwblmxi3",
+    "name": "campaign___participants",
+    "label": "Campaign Participants",
     "columns": [
         {
-            "id": "l4uSZpXMvsQGil35vhDKAm",
-            "name": "OfString",
+            "id": "cxjcw85ncos",
+            "name": "id",
+            "label": "id",
+            "type": "primary_key"
+        },
+        {
+            "id": "cdsmmk7esgp",
+            "name": "name",
+            "label": "Name",
             "type": "string"
         },
         {
-            "id": "eE8ol2L9zVRG1lcbuq5F93",
-            "name": "OfMoney",
-            "type": "currency"
+            "id": "cj99pzkmp6t",
+            "name": "phone___number",
+            "label": "Phone Number",
+            "type": "string"
         },
         {
-            "id": "M9D8ekCXnogkbX1K5PeSDJ",
-            "name": "OfBool",
-            "type": "boolean"
+            "id": "cpw5wafg6hx",
+            "name": "survey____spending",
+            "label": "Survey - Spending",
+            "type": "string"
         },
         {
-            "id": "evgVgfnJAnM9N7GsygVXwr",
-            "name": "OfDate",
-            "type": "date"
-        },
-        {
-            "id": "ZThUNLC5uaMQJmeUAwpoHr",
-            "name": "OfInt",
-            "type": "integer"
-        },
-        {
-            "id": "AKlCjMCn5vf5FiNdKEgt9U",
-            "name": "OfDateTime",
-            "type": "datetime"
-        },
-        {
-            "id": "oKysH8nEwjmLpjoFlLPgVB",
-            "name": "OfTime",
-            "type": "time"
-        },
-        {
-            "id": "jXTspQroei5fw74KCPxol6",
-            "name": "Aasa",
-            "type": "currency"
-        },
-        {
-            "id": "FQTPwzkfEtQ2hD6wZN3CFJ",
-            "name": "Ad",
-            "type": "datetime"
+            "id": "cogydb45mnu",
+            "name": "link___to___feedback",
+            "label": "Link To Feedback",
+            "type": "link"
         }
-    ]
+    ],
+    "mm": false
 }
 ```
 
 ### Delete Columns
+
+> [!CAUTION]
+> Not refactored in new version. Will not work.
 
 ```http
 DELETE /projects/:projectId/tables/:tableId/columns
