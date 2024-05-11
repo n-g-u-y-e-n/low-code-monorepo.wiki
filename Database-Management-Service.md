@@ -30,6 +30,11 @@ graph LR
   S -- `/table` Endpoint --> A
 ```
 
+### Per Database/Project Preconfigured Tables
+
+![image](https://github.com/nguyendhst/low-code-monorepo/assets/51743767/2e54d591-3d73-46eb-952d-4d9138365a20)
+
+
 ## Operator
 
 | Operator            | SQL                   |
