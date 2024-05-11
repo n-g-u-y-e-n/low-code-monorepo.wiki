@@ -368,6 +368,7 @@ POST /projects/:projectsId/tables/:tablesId/query
             "id": 13,
             "link___to___feedback": {
                 "count": 1,
+                "children_table": "abc",
                 "children_ids": [
                     1
                 ]
@@ -380,6 +381,7 @@ POST /projects/:projectsId/tables/:tablesId/query
             "id": 15,
             "link___to___feedback": {
                 "count": 2,
+                "children_table": "abc",
                 "children_ids": [
                     1,
                     6
